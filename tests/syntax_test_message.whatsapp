@@ -12,6 +12,16 @@ Hello *Mona*, your _order_ is ~late~ `A-17`.
 |             ^^^^^^ markup.italic markup.bold
 a*b* 5*4*3 snake_case_name * not this * *nor this *
 |^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - markup
+**two** __two__ ~~two~~ a_*one* *snake_case*
+|^^^^^^^^^^^^^^^^^^^^^^^^ - markup
+|                         ^^^^^ markup.bold
+|                               ^^^^^^^^^^^^ markup.bold - markup.italic
+*one `two` ~three~* _a ~*b*~_
+|^^^^^^^^^^^^^^^^^^ markup.bold
+|    ^^^^^ markup.raw.inline
+|          ^^^^^^^ markup.strikethrough
+|                   ^^^^^^^^^ markup.italic
+|                       ^^^ markup.strikethrough markup.bold
 مرحبًا *منى* و*هذه*
 |      ^^^^^ markup.bold
 |             ^^^^^ - markup.bold
