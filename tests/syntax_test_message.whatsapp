@@ -1,0 +1,43 @@
+| SYNTAX TEST "Packages/WhatsApp Formatting/WhatsApp Message.sublime-syntax"
+Hello *Mona*, your _order_ is ~late~ `A-17`.
+|     ^^^^^^ markup.bold
+|     ^ punctuation.definition.bold.begin
+|          ^ punctuation.definition.bold.end
+|           ^^ - markup
+|                  ^^^^^^^ markup.italic
+|                             ^^^^^^ markup.strikethrough
+|                                    ^^^^^^ markup.raw.inline
+*_both_* and _*both*_
+|^^^^^^ markup.bold markup.italic
+|             ^^^^^^ markup.italic markup.bold
+a*b* 5*4*3 snake_case_name * not this * *nor this *
+|^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - markup
+مرحبًا *منى* و*هذه*
+|       ^^^^^ markup.bold
+|             ^^^^^ - markup.bold
+Dear {{1}} and {{first_name}}, not {{ 1 }}
+|    ^^^^^ meta.placeholder
+|      ^ constant.other.placeholder
+|              ^^^^^^^^^^^^^^ meta.placeholder
+|                ^^^^^^^^^^ variable.other.placeholder
+|                                  ^^^^^^^ - meta.placeholder
+See https://example.com/_a_/*b* now
+|   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ markup.underline.link - markup.bold - markup.italic
+> a *quote*
+| <- markup.quote punctuation.definition.blockquote
+|^^^^^^^^^^ markup.quote
+|   ^^^^^^^ markup.quote markup.bold
+- point *one*
+| <- markup.list.unnumbered.bullet
+|       ^^^^^ markup.bold
+12. point
+| <- markup.list.numbered.bullet
+|^^ markup.list.numbered.bullet
+```two
+lines *here*
+|     ^^^^^^ markup.raw.block - markup.bold
+```
+*open
+| <- - markup.bold
+end
+| <- - markup

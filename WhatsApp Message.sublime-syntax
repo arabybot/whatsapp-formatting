@@ -1,0 +1,117 @@
+%YAML 1.2
+---
+name: WhatsApp Message
+scope: text.whatsapp
+version: 2
+file_extensions:
+  - whatsapp
+
+variables:
+  # No letter or digit touches a mark from outside, in any script. The underscore is a mark itself.
+  before: (?<![\p{L}\p{N}])
+  after: (?![\p{L}\p{N}])
+
+contexts:
+  main:
+    - match: '^(>)(?= )'
+      captures:
+        1: markup.quote.whatsapp punctuation.definition.blockquote.whatsapp
+      push:
+        - meta_content_scope: markup.quote.whatsapp
+        - match: '$\n?'
+          pop: 1
+        - include: inline
+    - match: '^([-*])(?= )'
+      captures:
+        1: markup.list.unnumbered.bullet.whatsapp punctuation.definition.list_item.whatsapp
+    - match: '^(\d{1,3}(\.))(?= )'
+      captures:
+        1: markup.list.numbered.bullet.whatsapp
+        2: punctuation.definition.list_item.whatsapp
+    - include: inline
+
+  inline:
+    - include: variables
+    - include: links
+    - include: mono
+    - include: code
+    - include: bold
+    - include: italic
+    - include: strike
+
+  variables:
+    - match: '(\{\{)(?:(\d+)|([a-z_]+))(\}\})'
+      scope: meta.placeholder.whatsapp
+      captures:
+        1: punctuation.section.placeholder.begin.whatsapp
+        2: constant.other.placeholder.whatsapp
+        3: variable.other.placeholder.whatsapp
+        4: punctuation.section.placeholder.end.whatsapp
+
+  links:
+    - match: '\b(?:https?://|www\.)\S+'
+      scope: markup.underline.link.whatsapp
+
+  mono:
+    - match: '```(?!`)(?=.*```|[^`]*$)'
+      scope: punctuation.definition.raw.begin.whatsapp
+      push:
+        - meta_scope: markup.raw.block.whatsapp
+        - match: '```'
+          scope: punctuation.definition.raw.end.whatsapp
+          pop: 1
+
+  code:
+    - match: '{{before}}(?<!`)(`)(?!`)([^`\n]+)(`)(?!`){{after}}'
+      scope: markup.raw.inline.whatsapp
+      captures:
+        1: punctuation.definition.raw.begin.whatsapp
+        3: punctuation.definition.raw.end.whatsapp
+
+  bold:
+    - match: '{{before}}(?<!\*)\*(?=[^\s*]\*(?!\*){{after}}|[^\s*][^*\n]*[^\s*]\*(?!\*){{after}})'
+      scope: punctuation.definition.bold.begin.whatsapp
+      push:
+        - meta_scope: markup.bold.whatsapp
+        - match: '\*'
+          scope: punctuation.definition.bold.end.whatsapp
+          pop: 1
+        - match: '$'
+          pop: 1
+        - include: variables
+        - include: links
+        - include: code
+        - include: italic
+        - include: strike
+
+  italic:
+    - match: '{{before}}(?<!_)_(?=[^\s_]_(?!_){{after}}|[^\s_][^_\n]*[^\s_]_(?!_){{after}})'
+      scope: punctuation.definition.italic.begin.whatsapp
+      push:
+        - meta_scope: markup.italic.whatsapp
+        - match: '_'
+          scope: punctuation.definition.italic.end.whatsapp
+          pop: 1
+        - match: '$'
+          pop: 1
+        - include: variables
+        - include: links
+        - include: code
+        - include: bold
+        - include: strike
+
+  strike:
+    - match: '{{before}}(?<!~)~(?=[^\s~]~(?!~){{after}}|[^\s~][^~\n]*[^\s~]~(?!~){{after}})'
+      scope: punctuation.definition.strikethrough.begin.whatsapp
+      push:
+        - meta_scope: markup.strikethrough.whatsapp
+        - match: '~'
+          scope: punctuation.definition.strikethrough.end.whatsapp
+          pop: 1
+        - match: '$'
+          pop: 1
+        - include: variables
+        - include: links
+        - include: code
+        - include: bold
+        - include: italic

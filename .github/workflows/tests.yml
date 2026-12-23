@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: The checks, Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    container: python:${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -v tests
+
+  editor:
+    name: In Sublime Text on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macOS-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SublimeText/UnitTesting/actions/setup@v1
+        with:
+          package-name: WhatsApp Formatting
+      - uses: SublimeText/UnitTesting/actions/run-tests@v1
+        with:
+          package-name: WhatsApp Formatting
+      - uses: SublimeText/UnitTesting/actions/run-syntax-tests@v1
+        with:
+          package-name: WhatsApp Formatting

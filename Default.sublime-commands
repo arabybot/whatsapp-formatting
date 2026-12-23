@@ -1,0 +1,14 @@
+[
+    { "caption": "WhatsApp: Convert Markdown", "command": "whatsapp_convert_markdown" },
+    { "caption": "WhatsApp: Preview", "command": "whatsapp_preview" },
+    { "caption": "WhatsApp: Preview in Browser", "command": "whatsapp_preview", "args": { "browser": true } },
+    { "caption": "WhatsApp: Check Message", "command": "whatsapp_check", "args": { "kind": "message" } },
+    { "caption": "WhatsApp: Check Template Body", "command": "whatsapp_check", "args": { "kind": "template" } },
+    { "caption": "WhatsApp: Clear Marks of the Check", "command": "whatsapp_check_clear" },
+    { "caption": "WhatsApp: Copy as wa.me Link", "command": "whatsapp_copy_link" },
+    { "caption": "WhatsApp: Bold", "command": "whatsapp_mark", "args": { "kind": "bold" } },
+    { "caption": "WhatsApp: Italic", "command": "whatsapp_mark", "args": { "kind": "italic" } },
+    { "caption": "WhatsApp: Strikethrough", "command": "whatsapp_mark", "args": { "kind": "strike" } },
+    { "caption": "WhatsApp: Code", "command": "whatsapp_mark", "args": { "kind": "code" } },
+    { "caption": "WhatsApp: Monospace", "command": "whatsapp_mark", "args": { "kind": "mono" } }
+]
