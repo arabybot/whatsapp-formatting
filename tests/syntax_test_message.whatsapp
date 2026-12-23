@@ -13,7 +13,7 @@ Hello *Mona*, your _order_ is ~late~ `A-17`.
 a*b* 5*4*3 snake_case_name * not this * *nor this *
 |^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - markup
 مرحبًا *منى* و*هذه*
-|       ^^^^^ markup.bold
+|      ^^^^^ markup.bold
 |             ^^^^^ - markup.bold
 Dear {{1}} and {{first_name}}, not {{ 1 }}
 |    ^^^^^ meta.placeholder
