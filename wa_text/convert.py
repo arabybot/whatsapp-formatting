@@ -44,7 +44,7 @@ def _inline(text, bold=True):
     text = re.sub(r"(?<!\*)\*\*\*(?=\S)(.+?)(?<=\S)\*\*\*(?!\*)", lambda m: _OPEN[BOLD] + _OPEN[ITALIC] + m[1] + _CLOSE[ITALIC] + _CLOSE[BOLD], text)
     text = re.sub(r"\*\*(?=\S)(.+?)(?<=\S)\*\*", mark(BOLD), text)
     text = re.sub(r"(?<!\w)__(?=\S)(.+?)(?<=\S)__(?!\w)", mark(BOLD), text)
-    text = re.sub(r"\*(?=[^\s*])(.+?)(?<=[^\s*])\*", mark(ITALIC), text)
+    text = re.sub(r"(?<!\d)\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?!\d)", mark(ITALIC), text)  # but not 2*3*4
     text = re.sub(r"(?<!\w)_(?=[^\s_])(.+?)(?<=[^\s_])_(?!\w)", mark(ITALIC), text)
     text = re.sub(r"~~(?=\S)(.+?)(?<=\S)~~", mark(STRIKE), text)
     if not bold:

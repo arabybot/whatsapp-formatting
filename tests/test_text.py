@@ -49,7 +49,7 @@ class Convert(unittest.TestCase):
     def test_inside_a_line(self):
         self.same("**a** __b__ *c* _d_ ***e*** ~~f~~ `g`", "*a* *b* _c_ _d_ *_e_* ~f~ `g`")
         self.same("**a *b* c**", "*a _b_ c*")
-        self.same("un**believ**able and 2*3*4", "unbelievable and 2" + "3" + "4")
+        self.same("un**believ**able and 2*3*4", "unbelievable and 2*3*4")
         self.same("a_b_c `**x**` 5 * 4 * 3", "a_b_c `**x**` 5 * 4 * 3")
         self.same("&lt;b&gt; &amp; caf&eacute;", "<b> & café")
 
